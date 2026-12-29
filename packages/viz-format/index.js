@@ -116,7 +116,8 @@ function exactVersion(v) {
       v,
     );
   return Boolean(
-    match && (!match[1] || match[1].split(".").every((id) => !/^0\d+$/.test(id))),
+    match &&
+    (!match[1] || match[1].split(".").every((id) => !/^0\d+$/.test(id))),
   );
 }
 function pinnedLocator(value) {
