@@ -166,3 +166,15 @@ export type VizContent = {
   //   * The AI chats associated with this viz.
   chats?: VizChats;
 };
+
+// Portable file format declarations. Keep the editable document shape distinct
+// from VizContent: local OT keys, attribution of permissions, and chat history
+// are not data that travels between editors.
+export type {
+  PortableVizDependency,
+  PortableVizFile,
+  PortableVizFileRole,
+  PortableVizLimitation,
+  PortableVizManifest,
+  PortableVizRuntime,
+} from "./portable-viz";
