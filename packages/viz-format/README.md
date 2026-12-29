@@ -24,7 +24,9 @@ rather than silently discarded by a limited reader.
   `locator`, optional `integrity` strings. Exact versions are numeric
   major.minor.patch, optionally with prerelease/build suffix, or immutable
   40/64 lowercase hex revisions. Locators must be pinned references, not
-  credential-bearing URLs or embedded library bytes. Producers must establish
+  credential-bearing URLs or embedded library bytes. This profile requires
+  canonical HTTPS locators without userinfo, query or fragment, including for
+  URL-like specifiers. Producers must establish
   pins truthfully: the codec checks shape and never verifies remote resolution.
 - `limitations`: array of objects with nonempty `code`, optional inventoried
   `path`. Producers record unresolved imports, unavailable artifacts or
