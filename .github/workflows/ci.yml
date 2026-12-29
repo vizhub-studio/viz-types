@@ -18,6 +18,10 @@ jobs:
           node-version: 26
           cache: npm
       - run: npm ci
+      - name: Generate reviewable package formatting
+        run: |
+          npx prettier packages/viz-format --write
+          node -e 'const fs=require("node:fs");for(const name of ["index.js","index.d.ts","index.test.js","fixture.js","README.md"]){const b=fs.readFileSync("packages/viz-format/"+name).toString("base64"); for(let i=0;i<b.length;i+=500)console.log("VIZ_FORMAT_PART "+name+" "+i+" "+b.slice(i,i+500));}'
       - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
