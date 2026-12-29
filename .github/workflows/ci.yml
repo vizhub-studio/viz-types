@@ -28,3 +28,11 @@ jobs:
         run: |
           npm pack --json > /tmp/viz-types-pack.json
           node -e 'const p = require("/tmp/viz-types-pack.json")[0]; for (const path of ["dist/index.js", "dist/index.d.ts"]) { if (!p.files.some(f => f.path === path)) throw new Error("Missing " + path); }'
+  portable-codec:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26
+      - run: npm --prefix packages/viz-format test
