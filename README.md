@@ -58,6 +58,9 @@ the libraries. It is independent of `VizContent`: no local editor IDs, chats
 or access policy need to travel with a document. See the
 [wire declarations](src/portable-viz.ts) and [type fixture](tests/portable-viz.ts).
 
+The runnable archive codec and its specification live in the separate
+[Viz Format repository](https://github.com/vizhub-studio/viz-format).
+
 Use `import type { PortableVizManifest } from "@vizhub/viz-types"`. This
 package supplies no ZIP parser or runtime validation. A type assertion on
 untrusted JSON does not verify the archive or make it safe to execute.
