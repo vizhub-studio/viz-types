@@ -49,6 +49,19 @@ File collection keys in `VizFiles` are stable IDs, not filenames or array indice
 
 `VizChat` includes optional `aiScratchpad`, `aiStatus`, and `currentChatDraft` fields. `VizContent` includes optional `title`, `height`, `license`, `isInteracting`, `runId`, and `chats` fields.
 
+## Portable visualization documents
+
+`PortableVizManifest` describes the version-2 JSON manifest of an editable
+`.viz` ZIP. It inventories original source/data/asset bytes by relative path,
+declares the Runtime version and records external library pins without bundling
+the libraries. It is independent of `VizContent`: no local editor IDs, chats
+or access policy need to travel with a document. See the
+[wire declarations](src/portable-viz.ts) and [type fixture](tests/portable-viz.ts).
+
+Use `import type { PortableVizManifest } from "@vizhub/viz-types"`. This
+package supplies no ZIP parser or runtime validation. A type assertion on
+untrusted JSON does not verify the archive or make it safe to execute.
+
 ## Development
 
 Use the Node.js version set in `.github/workflows/ci.yml`, and npm.
