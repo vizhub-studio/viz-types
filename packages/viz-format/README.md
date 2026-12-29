@@ -72,13 +72,17 @@ Modern Node (20+) or secure browser context with TextEncoder, TextDecoder
 and Web Crypto. Both use the same byte-only ESM implementation.
 
 ```js
-import { readViz, writeViz, inspectCapabilities } from './index.js';
-import { fixture } from './fixture.js';
+import { readViz, writeViz, inspectCapabilities } from "./index.js";
+import { fixture } from "./fixture.js";
 const encoded = await writeViz(fixture());
 const { manifest, files } = await readViz(encoded);
-console.log(inspectCapabilities(manifest, {
-  entries: ['index.html'], modes: ['html'], roles: ['source', 'data'],
-})); // unsupported asset role; source inspection still succeeded
+console.log(
+  inspectCapabilities(manifest, {
+    entries: ["index.html"],
+    modes: ["html"],
+    roles: ["source", "data"],
+  }),
+); // unsupported asset role; source inspection still succeeded
 // readViz and writeViz both accept a second optional downward-limits object.
 ```
 
