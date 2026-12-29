@@ -82,6 +82,15 @@ function optionalStrings(value, keys) {
 function exactVersion(v) {
   return /^(?:\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?|[a-f0-9]{40}|[a-f0-9]{64})$/.test(v);
 }
+function pinnedLocator(value) {
+  str(value, 'locator');
+  let url;
+  try { url = new URL(value); }
+  catch { invalid(false, 'Dependency locator must be an HTTPS URL'); }
+  invalid(url.protocol === 'https:' && !url.username && !url.password &&
+    !value.includes('?') && !value.includes('#') && url.href === value,
+    'Dependency locator must be canonical HTTPS without userinfo, query or fragment');
+}
 function validateManifest(m) {
   invalid(m && typeof m === 'object' && !Array.isArray(m), 'Invalid manifest');
   unsupported(m.format === 'viz' && m.schemaVersion === 2, 'Unsupported viz format/version; expected viz schemaVersion 2');
@@ -111,7 +120,9 @@ function validateManifest(m) {
     object(d, ['specifier', 'version', 'locator'], ['integrity']);
     str(d.specifier, 'specifier'); str(d.version, 'dependency version');
     invalid(exactVersion(d.version), 'Dependency version must be exact or immutable');
-    str(d.locator, 'locator'); optionalStrings(d, ['integrity']);
+    pinnedLocator(d.locator);
+    if (/^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(d.specifier)) pinnedLocator(d.specifier);
+    optionalStrings(d, ['integrity']);
   }
   invalid(Array.isArray(m.limitations), 'Invalid limitations');
   for (const l of m.limitations) {
