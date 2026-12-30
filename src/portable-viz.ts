@@ -39,7 +39,7 @@ export type PortableVizLimitation = {
 
 export type PortableVizManifest = {
   format: "viz";
-  schemaVersion: 2;
+  schemaVersion: 1;
   title: string;
   description?: string;
   /** Omit an unspecified license. Absence never grants a license. */

@@ -2,7 +2,7 @@ import type { PortableVizFileRole, PortableVizManifest } from "../src";
 
 const example = {
   format: "viz",
-  schemaVersion: 2,
+  schemaVersion: 1,
   title: "Local points",
   entry: "index.html",
   runtime: { package: "@vizhub/runtime", version: "5.5.0", mode: "html" },
@@ -27,11 +27,11 @@ const example = {
 } satisfies PortableVizManifest;
 
 // This fixture checks the type surface, not whether an empty chart renders.
-const wireVersion: 2 = example.schemaVersion;
+const wireVersion: 1 = example.schemaVersion;
 void wireVersion;
 
-// @ts-expect-error The original source ZIP v1 is not a v2 portable manifest.
-const unsupported: PortableVizManifest["schemaVersion"] = 1;
+// @ts-expect-error An unknown future schema version is not a supported manifest.
+const unsupported: PortableVizManifest["schemaVersion"] = 2;
 void unsupported;
 
 // @ts-expect-error Generated dependency bundles are not payload file roles.
